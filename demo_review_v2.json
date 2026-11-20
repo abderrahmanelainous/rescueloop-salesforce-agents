@@ -1,0 +1,14 @@
+{
+  "review_id": "NX-INC-001-REVIEW-002",
+  "incident_id": "NX-INC-001",
+  "submission_key": "NX-OUTAGE-0001",
+  "reviewed_at": "2026-11-17T22:49:20.463908+00:00",
+  "review_type": "synthetic_demo_only",
+  "previous_decision": "REJECTED",
+  "demo_eligibility_confirmed": true,
+  "new_decision": "APPROVED_FOR_DEMO_REVIEW",
+  "fresh_salesforce_check_required": true,
+  "customer_outreach_allowed": false,
+  "salesforce_write_authorized": false,
+  "salesforce_write_performed": false
+}

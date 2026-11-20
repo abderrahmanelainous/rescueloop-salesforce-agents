@@ -1,0 +1,26 @@
+{
+  "incident_id": "NX-INC-001",
+  "proposal_type": "CAMPAIGN_MEMBERSHIP_REPAIR",
+  "target": {
+    "salesforce_object": "CampaignMember",
+    "operation": "CREATE_IF_MISSING",
+    "lead_external_id_field": "Submission_Key__c",
+    "lead_external_id_value": "NX-OUTAGE-0001",
+    "campaign_name": "Nexora Assurance - Auto Insurance Demo"
+  },
+  "evidence": {
+    "source": "salesforce_api_snapshot",
+    "campaign_association_missing": true,
+    "snapshot_fresh": false
+  },
+  "human_approval": "REJECTED",
+  "blockers": [
+    "No valid human approval",
+    "Fresh Salesforce verification required",
+    "Campaign eligibility not verified",
+    "Current membership must be rechecked"
+  ],
+  "execution_status": "BLOCKED",
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}

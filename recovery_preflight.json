@@ -1,0 +1,27 @@
+{
+  "incident_id": "NX-INC-001",
+  "submission_key": "NX-OUTAGE-0001",
+  "campaign": "Nexora Assurance - Auto Insurance Demo",
+  "review_id": "NX-INC-001-REVIEW-002",
+  "human_review_valid": true,
+  "demo_eligibility_confirmed": true,
+  "salesforce_evidence_valid": true,
+  "snapshot_recent": true,
+  "planned_operation": {
+    "object": "CampaignMember",
+    "action": "CREATE_IF_STILL_MISSING",
+    "lead_identifier": "NX-OUTAGE-0001",
+    "campaign_name": "Nexora Assurance - Auto Insurance Demo"
+  },
+  "required_before_execution": [
+    "Resolve exact Salesforce LeadId and CampaignId",
+    "Recheck live CampaignMember membership",
+    "Confirm campaign eligibility remains valid",
+    "Obtain explicit authorization for the demo write",
+    "Verify that no duplicate membership exists"
+  ],
+  "preflight_status": "PREPARED_FOR_LIVE_RECHECK",
+  "salesforce_write_authorized": false,
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}

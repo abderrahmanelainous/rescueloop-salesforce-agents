@@ -1,0 +1,49 @@
+{
+  "incident_id": "NX-INC-001",
+  "agent_reports": [
+    {
+      "agent": "Technical Agent",
+      "engine": "Groq GPT-OSS 20B",
+      "reported_error": "UPSTREAM_TIMEOUT",
+      "outage_independently_verified": false,
+      "ai_analysis": "**1. Technical symptoms (reported)**  \n- Web form gateway returned `UPSTREAM_TIMEOUT` after 3 retries.  \n- Lead created (`lead_exists: true`).  \n- Campaign association missing (`campaign_association_missing: true`).  \n- Recovery status set to \u201cInvestigating\u201d.  \n\n**2. Reported claims vs. verified facts**  \n| Item | Reported | Salesforce evidence | Status |\n|------|----------|---------------------|--------|\n| Lead exists | \u2714 | \u2714 | Confirmed |\n| Campaign exists | \u2714 | \u2714 | Confirmed |\n| Campaign member missing | \u2714 | \u274c (campaign_member_found: false) | Confirmed |\n| Automatic recovery authorized | \u274c | \u274c (automatic_recovery_authorized: false) | Not verified |\n| Outage confirmed | \u274c | \u274c | Not verified |\n\n**3. Hypotheses**  \n- *H1*: The upstream auto\u2011insurance service timed out, preventing the campaign\u2011member creation step.  \n- *H2*: A workflow rule or trigger that adds the lead to the campaign failed due to the timeout or a missing integration.  \n- *H3*: The gateway\u2019s retry logic succeeded in creating the lead but not the campaign association because the downstream call was aborted.\n\n**4. Next investigation steps**  \n1. Retrieve gateway logs for the submission key `NX-OUTAGE-0001` to confirm receipt and retry attempts.  \n2. Inspect the integration endpoint\u2019s response logs around the outage window.  \n3. Review the Salesforce workflow/trigger that associates leads to the campaign to ensure it executed after lead creation.  \n4. Check any queued or failed batch jobs that might add campaign members.\n\n**5. Missing evidence**  \n- Gateway logs (submission receipt, retry timestamps).  \n- Upstream service logs (timeout details).  \n- Salesforce workflow execution logs (trigger or process builder activity).  \n- Any queued job logs that could have processed the campaign association later.",
+      "salesforce_write_authorized": false
+    },
+    {
+      "agent": "Sales Operations Agent",
+      "engine": "Groq GPT-OSS 20B",
+      "crm_evidence_valid": true,
+      "lead_found": true,
+      "recovery_status": "Investigating",
+      "campaign_member_found": false,
+      "evidence_snapshot_at": "2026-11-17T21:05:59.804565+00:00",
+      "ai_analysis": "**1. Verified CRM problem**  \nThe snapshot shows a Lead exists and the campaign \u201cNexora Assurance - Auto Insurance Demo\u201d is found, but the Lead is **not** a member of that campaign (`campaign_member_found: false`) and the association is marked missing (`campaign_association_missing: true`). No automatic recovery is authorized.\n\n**2. Potential business consequences**  \n- The Lead may not receive campaign\u2011specific communications, reducing nurture effectiveness.  \n- Opportunity to miss conversion tracking for the demo campaign.  \n- Inconsistent data may affect reporting and future segmentation.\n\n**3. Next verification step for Sales Operations**  \nConfirm whether the Lead should indeed belong to the expected campaign by cross\u2011checking the Lead\u2019s attributes (e.g., source, product interest) against the campaign criteria. This requires a human review of the Lead\u2019s record and the campaign definition.\n\n**4. Avoiding duplicate Leads**  \nImplement a pre\u2011insertion check that queries Salesforce for existing Leads with the same unique identifier (email, phone, or external ID) before creating a new one. If a match is found, update the existing record instead of creating a duplicate.\n\n**5. Pre\u2011campaign recovery actions**  \n- Obtain human approval to link the Lead to the campaign.  \n- Verify that the Lead\u2019s status and data comply with campaign eligibility rules.  \n- Ensure no conflicting campaign memberships exist that could cause overlap or data integrity issues. Once approved, the team can proceed with the manual association.",
+      "recommended_action": "Verify campaign eligibility and request human approval before any repair",
+      "salesforce_write_authorized": false
+    },
+    {
+      "agent": "Marketing Agent",
+      "engine": "Groq GPT-OSS 20B",
+      "crm_evidence_valid": true,
+      "target_campaign": "Nexora Assurance - Auto Insurance Demo",
+      "association_missing": true,
+      "campaign_eligibility_verified": false,
+      "human_review_required": true,
+      "ai_analysis": "**Verified issue**  \nThe Salesforce snapshot confirms a Lead exists (lead_found\u202f=\u202ftrue) and the campaign \u201cNexora Assurance \u2013 Auto Insurance Demo\u201d is present, but the CampaignMember record linking the Lead to that campaign is missing (campaign_member_found\u202f=\u202ffalse, campaign_association_missing\u202f=\u202ftrue). The reason for the missing link is unknown, and no customer consent or campaign eligibility has been verified.\n\n**Business consequences**  \n- The Lead may not receive targeted demo communications, reducing engagement.  \n- Potential loss of qualified opportunity if the Lead is not nurtured.  \n- Risk of compliance issues if the Lead is later added without proper consent or eligibility checks.\n\n**Checks for campaign eligibility**  \n1. Verify the Lead\u2019s status (e.g., \u201cProspect\u201d or \u201cQualified\u201d).  \n2. Confirm the Lead\u2019s source matches the campaign\u2019s target segment.  \n3. Ensure the Lead\u2019s Submission_Key__c equals \u201cNX-OUTAGE-0001\u201d to match the demo.  \n4. Check any opt\u2011in flags or consent fields required for the campaign.\n\n**Avoiding duplicate membership**  \n- Query CampaignMember for the LeadId and CampaignId before creating a new record.  \n- If a record exists, update it instead of inserting a duplicate.  \n- Use a unique constraint on (LeadId, CampaignId) if available.\n\n**Safe recovery proposal**  \n- Flag the incident for human review.  \n- Have a reviewer confirm the Lead\u2019s eligibility and consent.  \n- Once approved, manually create or update the CampaignMember record, ensuring no duplicate exists.  \n- No Salesforce writes or customer outreach should occur until the human review is complete.",
+      "recommended_action": "Review campaign eligibility and policies before proposing a CampaignMember repair",
+      "salesforce_write_authorized": false,
+      "customer_outreach_allowed": false
+    },
+    {
+      "agent": "Compliance Agent",
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "customer_outreach_allowed": false,
+      "salesforce_write_authorized": false,
+      "human_approval_required": true,
+      "recommendation": "Do not perform Salesforce writes. Obtain eligibility and policy review first."
+    }
+  ],
+  "final_decision": "HUMAN_REVIEW_REQUIRED",
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}

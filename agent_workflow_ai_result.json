@@ -1,0 +1,39 @@
+{
+  "incident_id": "NX-INC-001",
+  "agent_reports": [
+    {
+      "agent": "Technical Agent",
+      "engine": "Groq GPT-OSS 20B",
+      "reported_error": "UPSTREAM_TIMEOUT",
+      "outage_independently_verified": false,
+      "ai_analysis": "**1. Technical symptoms**  \n- Web\u2011form gateway reports `UPSTREAM_TIMEOUT` after 3 retries.  \n- Lead exists in Salesforce (`lead_found:true`).  \n- Campaign exists (`campaign_found:true`) but no campaign member (`campaign_member_found:false`).  \n- Campaign association missing (`campaign_association_missing:true`).  \n- Recovery status remains \u201cInvestigating\u201d.\n\n**2. Reported claims vs. verified facts**  \n| Item | Reported (claim) | Salesforce evidence (verified) |\n|------|------------------|--------------------------------|\n| Lead exists | \u2714 | lead_found:true |\n| Campaign exists | \u2714 | campaign_found:true |\n| Campaign association missing | \u2714 | campaign_association_missing:true |\n| Automatic recovery authorized | \u274c | automatic_recovery_authorized:false |\n| Customer email sent | \u274c | send_customer_emails:false (rule) |\n\n**3. Hypotheses (possible causes)**  \n- **A.** Integration timeout caused by upstream service unavailability.  \n- **B.** Lead created but campaign member creation failed due to missing mapping or permission.  \n- **C.** Workflow rule prevented automatic recovery or campaign association.  \n\n**4. Next investigation steps**  \n1. Review gateway logs around the reported timeout to confirm request receipt and upstream call details.  \n2. Check the integration endpoint\u2019s health/status at the time of the incident.  \n3. Inspect Salesforce workflow and automation logs for the lead\u2019s creation event to see if campaign member creation was attempted or blocked.  \n4. Verify any error messages returned by the upstream service during the retries.\n\n**5. Missing evidence**  \n- Gateway request/response logs (timestamps, payloads).  \n- Upstream service health or error logs.  \n- Salesforce workflow execution logs for the lead\u2019s campaign association step.  \n- Any audit trail indicating why automatic recovery was not authorized.",
+      "salesforce_write_authorized": false
+    },
+    {
+      "agent": "Sales Operations Agent",
+      "crm_evidence_valid": true,
+      "lead_found": true,
+      "recovery_status": "Investigating",
+      "campaign_member_found": false,
+      "recommendation": "Review missing campaign association"
+    },
+    {
+      "agent": "Marketing Agent",
+      "target_campaign": "Nexora Assurance - Auto Insurance Demo",
+      "association_missing": true,
+      "campaign_eligibility_verified": false,
+      "recommendation": "Request campaign eligibility review"
+    },
+    {
+      "agent": "Compliance Agent",
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "customer_outreach_allowed": false,
+      "salesforce_write_authorized": false,
+      "human_approval_required": true,
+      "recommendation": "Do not perform Salesforce writes. Obtain eligibility and policy review first."
+    }
+  ],
+  "final_decision": "HUMAN_REVIEW_REQUIRED",
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}

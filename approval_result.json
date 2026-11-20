@@ -1,0 +1,6 @@
+{
+  "incident_id": "NX-INC-001",
+  "approval_status": "REJECTED",
+  "salesforce_write_authorized": false,
+  "salesforce_write_performed": false
+}

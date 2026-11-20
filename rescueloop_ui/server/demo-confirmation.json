@@ -1,0 +1,15 @@
+{
+  "incident_id": "NX-INC-001",
+  "customer_email": "amina.demo@example.com",
+  "controlled_repair_authorized": true,
+  "campaign_member_status": "Sent",
+  "final_result": {
+    "status": "RECOVERED_AND_VERIFIED",
+    "incident_id": "NX-INC-001",
+    "campaign_member_count": 1,
+    "recovery_status": "Recovered",
+    "salesforce_write_performed": true,
+    "customer_message_sent_by_script": false,
+    "checked_at": "2026-11-17T23:24:14.855910+00:00"
+  }
+}

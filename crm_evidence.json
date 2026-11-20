@@ -1,0 +1,13 @@
+{
+  "incident_id": "NX-INC-001",
+  "source": "salesforce_api",
+  "checked_at": "2026-11-17T22:51:12.093342+00:00",
+  "crm_evidence_verified": true,
+  "lead_found": true,
+  "campaign_found": true,
+  "submission_key": "NX-OUTAGE-0001",
+  "recovery_status": "Investigating",
+  "campaign_member_found": false,
+  "campaign_association_missing": true,
+  "automatic_recovery_authorized": false
+}

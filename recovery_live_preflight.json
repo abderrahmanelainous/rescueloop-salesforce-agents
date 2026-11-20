@@ -1,0 +1,15 @@
+{
+  "status": "DRY_RUN_READY",
+  "incident_id": "NX-INC-001",
+  "checked_at": "2026-11-17T22:58:02.106146+00:00",
+  "lead_found": true,
+  "campaign_found": true,
+  "recovery_status": "Investigating",
+  "existing_membership_count": 0,
+  "campaign_association_missing": true,
+  "human_demo_review": "APPROVED_FOR_DEMO_REVIEW",
+  "would_create_campaign_member": true,
+  "salesforce_write_authorized": false,
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}

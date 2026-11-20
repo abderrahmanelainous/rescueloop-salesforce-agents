@@ -1,0 +1,15 @@
+{
+  "incident_id": "NX-INC-001",
+  "generated_at": "2026-11-17T21:10:34.516769+00:00",
+  "submission_key": "NX-OUTAGE-0001",
+  "crm_evidence_verified": true,
+  "incident_claims_match_crm": true,
+  "campaign_association_missing": true,
+  "verified_recovery_status": "Investigating",
+  "reported_timeout_confirmed": false,
+  "decision": "HUMAN_REVIEW_REQUIRED",
+  "proposed_action": "Review whether the Lead should be linked to the expected Salesforce Campaign",
+  "automatic_recovery_authorized": false,
+  "customer_outreach_allowed": false,
+  "salesforce_write_performed": false
+}

@@ -1,0 +1,43 @@
+{
+  "incident_id": "NX-INC-001",
+  "agent_reports": [
+    {
+      "agent": "Technical Agent",
+      "engine": "Groq GPT-OSS 20B",
+      "reported_error": "UPSTREAM_TIMEOUT",
+      "outage_independently_verified": false,
+      "ai_analysis": "**1. Technical symptoms (reported)**  \n- Web\u2011form gateway returned `UPSTREAM_TIMEOUT` after 3 retries.  \n- Lead exists in Salesforce but is not linked to the expected campaign.  \n- Campaign member record missing; recovery status \u201cInvestigating\u201d.  \n\n**2. Reported vs. verified facts**  \n| Item | Reported | Salesforce evidence | Status |\n|------|----------|---------------------|--------|\n| Lead exists | \u2714 | \u2714 | Confirmed |\n| Campaign exists | \u2714 | \u2714 | Confirmed |\n| Campaign member missing | \u2714 | \u2714 (campaign_member_found\u202f=\u202ffalse) | Confirmed |\n| Automatic recovery authorized | \u274c | automatic_recovery_authorized\u202f=\u202ffalse | Not authorized |\n| Customer email sent | \u274c | send_customer_emails\u202f=\u202ffalse | Not sent |\n| Human approval required | \u274c | require_human_approval_for_outreach\u202f=\u202ftrue | Not yet acted |\n\n**3. Hypotheses**  \n- **H1:** The upstream insurance API timed out, preventing the gateway from receiving a success response, so the lead was created without campaign association.  \n- **H2:** A workflow rule that associates leads to the campaign failed to trigger due to the timeout or missing data.  \n- **H3:** The gateway\u2019s retry logic exhausted before the upstream service recovered, leaving the lead orphaned.\n\n**4. Next investigation steps**  \n1. Retrieve gateway logs for the `NX-OUTAGE-0001` submission to confirm receipt and retry attempts.  \n2. Check the workflow rule that links leads to \u201cNexora Assurance \u2013 Auto Insurance Demo\u201d for any failure logs or conditions unmet.  \n3. Verify the upstream insurance service\u2019s health during the timestamp of the timeout.  \n4. Confirm that the lead\u2019s `campaign_id` field is null and that no post\u2011processing job ran.\n\n**5. Missing evidence**  \n- Gateway request/response logs (including timestamps).  \n- Workflow execution logs for the campaign association rule.  \n- Upstream service health metrics or outage logs.  \n- Confirmation that the lead was created before the timeout or after a partial response.",
+      "salesforce_write_authorized": false
+    },
+    {
+      "agent": "Sales Operations Agent",
+      "engine": "Groq GPT-OSS 20B",
+      "crm_evidence_valid": true,
+      "lead_found": true,
+      "recovery_status": "Investigating",
+      "campaign_member_found": false,
+      "evidence_snapshot_at": "2026-11-17T21:05:59.804565+00:00",
+      "ai_analysis": "**1. Verified CRM problem**  \nThe snapshot shows a Lead exists and a Campaign exists, but the Lead is not a member of the expected campaign (\u201ccampaign_member_found\u201d: false, \u201ccampaign_association_missing\u201d: true). No automatic recovery is authorized.\n\n**2. Potential business consequences**  \n- The Lead will not receive campaign\u2011specific communications, reducing nurture effectiveness.  \n- Opportunity to miss conversion tracking for the \u201cNexora Assurance \u2013 Auto Insurance Demo\u201d campaign.  \n- Incomplete campaign data may skew reporting and future targeting decisions.\n\n**3. Next verification step for Sales Operations**  \nConfirm the Lead\u2019s intended campaign association by cross\u2011checking the Lead\u2019s source or campaign intent fields (e.g., \u201cCampaign__c\u201d or \u201cLeadSource\u201d) against the expected campaign ID. Verify that the Lead\u2019s record contains the correct campaign reference or that the campaign membership should indeed be added.\n\n**4. Avoiding duplicate Leads**  \n- Enforce a unique Lead identifier (e.g., email + company) during import.  \n- Use Salesforce duplicate rules or matching rules to flag potential duplicates before creation.  \n- Review the Lead\u2019s \u201cDuplicate\u201d status in the snapshot and ensure no existing record matches the new Lead\u2019s key fields.\n\n**5. Pre\u2011campaign recovery actions**  \n- Obtain human approval to link the Lead to \u201cNexora Assurance \u2013 Auto Insurance Demo.\u201d  \n- Ensure the Lead\u2019s record is fully populated and validated before adding to the campaign.  \n- Verify that no other campaign memberships conflict or overlap.  \n- Only after these checks should the campaign association be updated.",
+      "recommended_action": "Verify campaign eligibility and request human approval before any repair",
+      "salesforce_write_authorized": false
+    },
+    {
+      "agent": "Marketing Agent",
+      "target_campaign": "Nexora Assurance - Auto Insurance Demo",
+      "association_missing": true,
+      "campaign_eligibility_verified": false,
+      "recommendation": "Request campaign eligibility review"
+    },
+    {
+      "agent": "Compliance Agent",
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "customer_outreach_allowed": false,
+      "salesforce_write_authorized": false,
+      "human_approval_required": true,
+      "recommendation": "Do not perform Salesforce writes. Obtain eligibility and policy review first."
+    }
+  ],
+  "final_decision": "HUMAN_REVIEW_REQUIRED",
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}

@@ -1,0 +1,9 @@
+{
+  "incident_id": "NX-INC-001",
+  "agents_completed": 4,
+  "final_decision": "HUMAN_REVIEW_REQUIRED",
+  "approval_status": "REJECTED",
+  "salesforce_write_authorized": false,
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}

@@ -1,0 +1,30 @@
+
+{
+  "incident_id": "NX-INC-001",
+  "synthetic": true,
+  "company": "Nexora Assurance",
+  "incident_type": "interrupted_insurance_application",
+  "severity": "high",
+  "source": "web_form_gateway",
+  "error": {
+    "code": "UPSTREAM_TIMEOUT",
+    "retry_count": 3,
+    "description": "Simulated integration outage during an auto-insurance submission"
+  },
+  "customer": {
+    "name": "Amina Demo",
+    "submission_key": "NX-OUTAGE-0001"
+  },
+  "expected_campaign": "Nexora Assurance - Auto Insurance Demo",
+  "observed_problem": {
+    "lead_exists": true,
+    "campaign_association_missing": true,
+    "recovery_status": "Investigating"
+  },
+  "safety_rules": {
+    "prevent_duplicate_leads": true,
+    "send_customer_emails": false,
+    "require_human_approval_for_outreach": true
+  },
+  "workflow_status": "new"
+}

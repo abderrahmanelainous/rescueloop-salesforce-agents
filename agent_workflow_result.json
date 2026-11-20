@@ -1,0 +1,38 @@
+{
+  "incident_id": "NX-INC-001",
+  "agent_reports": [
+    {
+      "agent": "Technical Agent",
+      "reported_error": "UPSTREAM_TIMEOUT",
+      "reported_retries": 3,
+      "outage_independently_verified": false,
+      "recommendation": "Inspect gateway logs before confirming the root cause"
+    },
+    {
+      "agent": "Sales Operations Agent",
+      "crm_evidence_valid": true,
+      "lead_found": true,
+      "recovery_status": "Investigating",
+      "campaign_member_found": false,
+      "recommendation": "Review missing campaign association"
+    },
+    {
+      "agent": "Marketing Agent",
+      "target_campaign": "Nexora Assurance - Auto Insurance Demo",
+      "association_missing": true,
+      "campaign_eligibility_verified": false,
+      "recommendation": "Request campaign eligibility review"
+    },
+    {
+      "agent": "Compliance Agent",
+      "decision": "HUMAN_REVIEW_REQUIRED",
+      "customer_outreach_allowed": false,
+      "salesforce_write_authorized": false,
+      "human_approval_required": true,
+      "recommendation": "Do not perform Salesforce writes. Obtain eligibility and policy review first."
+    }
+  ],
+  "final_decision": "HUMAN_REVIEW_REQUIRED",
+  "salesforce_write_performed": false,
+  "customer_message_sent": false
+}
