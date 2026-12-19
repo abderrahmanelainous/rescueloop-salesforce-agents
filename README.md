@@ -7,6 +7,23 @@ RescueLoop AI is a Salesforce incident investigation and recovery workbench. It 
 - **Human review** pauses execution at an interrupt backed by SQLite. The same investigation can resume after a service restart.
 - **Salesforce evidence** uses OAuth 2.0 with PKCE and read-only REST queries. The recorded demonstration shows a separately authorized CampaignMember repair and the verified Lead status.
 
+## Choose a walkthrough
+
+| Goal | Start here | Requirements |
+| --- | --- | --- |
+| Inspect the evidence and review a recorded decision | [Recorded workbench](#run-the-recorded-workbench) | Node.js 22+ and bundled synthetic data |
+| Follow agent events and resume a paused case | [Live investigation](#run-a-live-investigation) | Python 3.11+, a Groq key and the web client |
+| Check fresh CRM records | [Salesforce integration](rescueloop_live/salesforce.py) | A configured Salesforce connection |
+
+~~~mermaid
+flowchart LR
+  I[Incident] --> E[Gather evidence]
+  E --> A[Agent findings]
+  A --> C[Compliance checks]
+  C --> H[Human review]
+  H --> R[Recorded decision]
+~~~
+
 ## Run the recorded workbench
 
 With Node.js 22 or newer, open PowerShell in this repository:
